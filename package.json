@@ -3,8 +3,12 @@
   "private": true,
   "type": "module",
   "version": "3.0.1",
-  "author": "JSamuel",
-  "description": "Portafolio de desarrollador de JSamuel",
+  "author": {
+    "name": "JSamuel",
+    "email": "aldana.samuel.aprogram@gmail.com",
+    "url": "https://jsamuelap.github.io/"
+  },
+  "description": "Developer portfolio of JSamuel",
   "homepage": "https://jsamuelap.github.io/",
   "engines": {
     "node": ">=22.12"
