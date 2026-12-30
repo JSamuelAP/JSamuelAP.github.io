@@ -1,24 +1,43 @@
-# Portafolio JSamuel
+# JSamuel's Portfolio
 
-Sitio web estático para mostrar mis habilidades y darme a conocer como desarrollador web.
+[![CI](https://github.com/JSamuelAP/JSamuelAP.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/JSamuelAP/JSamuelAP.github.io/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-![Captura de pantalla de la página principal](https://github.com/user-attachments/assets/bd56b9c6-cd5c-4737-9be2-dcc68d3774ff)
+I built this static website to showcase my skills, experience, projects, and education as a software developer. The site content is currently in Spanish.
 
-## 🔎 Demo
+![Screenshot of the main page](docs/images/screenshot.jpg)
 
-[https://jsamuelap.github.io/](https://jsamuelap.github.io/)
+## Table of Contents
 
-## ✨ Características
+- [Demo](#demo)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Testing](#testing)
+- [Quality and CI/CD](#quality-and-cicd)
+- [Security](#security)
+- [Roadmap](#roadmap)
+- [Contact](#contact)
+- [License](#license)
 
-- Responsivo
-- Minimalista
-- Descripción y datos de contacto
-- Habilidades tecnológicas
-- Historial laboral
-- Proyectos
-- Historial académico
+## Demo
 
-## 🧰 Stack
+I publish the site at [https://jsamuelap.github.io/](https://jsamuelap.github.io/).
+
+## Features
+
+I designed the site with a responsive, minimalist layout that includes:
+
+- An introduction and my contact details
+- My technical skills
+- My work experience
+- My featured projects
+- My education
+
+## Tech Stack
+
+These are the technologies I use to build and maintain the project.
 
 ### Frontend
 
@@ -27,7 +46,7 @@ Sitio web estático para mostrar mis habilidades y darme a conocer como desarrol
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![DaisyUI](https://img.shields.io/badge/DaisyUI-1AD1A5?logo=daisyui&logoColor=white)
 
-### Herramientas
+### Tools
 
 ![Prettier](https://img.shields.io/badge/Prettier-F7B93E?logo=prettier&logoColor=gray)
 ![ESLint](https://img.shields.io/badge/ESLint-4B32C3?logo=eslint&logoColor=white)
@@ -35,144 +54,152 @@ Sitio web estático para mostrar mis habilidades y darme a conocer como desarrol
 ![Commitlint](https://img.shields.io/badge/Commitlint-black?logo=commitlint&logoColor=white)
 ![Lint-staged](https://img.shields.io/badge/lint--staged-red)
 ![Husky](https://img.shields.io/badge/Husky-gray)
+![Dependabot](https://img.shields.io/badge/Dependabot-025E8C?logo=dependabot&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&logoColor=white)
 
-## 🗂️ Estructura del proyecto
+## Project Structure
+
+I organize the repository as follows:
 
 ```text
-jsamuelap.github.io/
+JSamuelAP.github.io/
 ├── .github/
-│   └── workflows/                      # Flujos de trabajo de GitHub Actions
-|       └── ci.yml                      # Integración continua para los pull requests
-|       └── deploy.yml                  # Despliegue en GitHub Pages
+│   ├── dependabot.yml                  # Weekly npm and GitHub Actions updates
+│   └── workflows/
+│       └── ci.yml                      # Validation and GitHub Pages deployment
+├── .husky/
+│   ├── commit-msg                      # Commitlint hook
+│   └── pre-commit                      # lint-staged hook
+├── docs/                               # README screenshot
 ├── public/
-│   └── favicon.svg                     # Favicon del sitio
-│   └── CV-Jose-Samuel-Aldana-Perez.pdf # Curriculum
+│   ├── CV-Jose-Samuel-Aldana-Perez.pdf # Résumé
+│   └── favicon.svg                     # Site favicon
 ├── src/
-│   ├── assets/                         # Recursos gráficos
-│   │   └── images/
-|   |       └── projects/               # Miniaturas de la sección Proyectos
-|   |       └── skills/                 # Iconos de las tecnologías de la sección Habilidades
-|   |       └── jsamuel-logo.svg        # Logo principal
+│   ├── assets/
+│   │   ├── images/
+│   │   │   ├── projects/               # Project thumbnails
+│   │   │   └── skills/                 # Technology icons
+│   │   └── jsamuel-logo.svg            # Main logo
 │   ├── components/
-│   │   ├── BottomNavbar.astro          # Dock para pantalla mobile
-│   │   ├── CardProject.astro           # Tarjeta de proyecto
-│   │   ├── Education.astro             # Sección Educación
-│   │   ├── Experience.astro            # Sección Experiencia
-│   │   ├── Footer.astro                # Pie de página
-│   │   ├── Hero.astro                  # Sección introductoria
-│   │   ├── Navbar.astro                # Barra de navegación para pantallas grandes
-│   │   |── Projects.astro              # Sección Proyectos
-│   │   ├── SectionContainer.astro      # Layout y encabezado para las secciones
-│   │   ├── Skill.astro                 # Logo y texto para las tecnologías de la sección Habilidades
-│   │   └── Skills.astro                # Sección Habilidades
+│   │   ├── BottomNavbar.astro          # Mobile navigation dock
+│   │   ├── CardProject.astro           # Project card
+│   │   ├── Education.astro             # Education section
+│   │   ├── Experience.astro            # Work experience section
+│   │   ├── Footer.astro                # Footer
+│   │   ├── Hero.astro                  # Introduction section
+│   │   ├── Navbar.astro                # Desktop navigation bar
+│   │   ├── Projects.astro              # Projects section
+│   │   ├── SectionContainer.astro      # Section layout and heading
+│   │   ├── Skill.astro                 # Skill logo and description
+│   │   └── Skills.astro                # Skills section
 │   ├── config/
-│   │   |── education.ts                # Datos del historial académico
-|   |   |── experience.ts               # Datos del historial laboral
-|   |   |── navigation.ts               # Items del menu de navegación
-|   |   |── projects.ts                 # Datos de los proyectos
-|   |   └── skills.ts                   # Tecnologías y habilidades
+│   │   ├── education.ts                # Education data
+│   │   ├── experience.ts               # Work experience data
+│   │   ├── navigation.ts               # Navigation menu items
+│   │   ├── projects.ts                 # Project data
+│   │   └── skills.ts                   # Skills and technologies
 │   ├── layouts/
-│   │   └── BaseLayout.astro            # Layout principal
+│   │   └── BaseLayout.astro            # Main layout
 │   ├── pages/
-│   │   └── index.astro                 # Página principal
+│   │   └── index.astro                 # Home page
 │   ├── styles/
-│   │   └── global.css                  # Estilos globales y configuración de Tailwind y DaisyUI
+│   │   └── global.css                  # Global styles and Tailwind/DaisyUI setup
 │   └── utils/
-│       └── utils.astro                 # Funciones de utilidad
-├── tests/                              # Pruebas unitarias
-├── .lintstagedrc                       # Configuración de lint-staged
-├── .prettierignore                     # Archivos y carpetas ignorados por Prettier
-├── .prettierrc                         # Configuración de Prettier
-├── astro.config.mjs                    # Configuración de Astro
-├── commitlint.config.js                # Configuración de commitlint
-├── eslint.config.js                    # Configuración de ESLint
-├── package.json                        # Dependencias y scripts
-└── tsconfig.json                       # Configuración deTypeScript
+│       └── utils.ts                    # Utility functions
+├── tests/
+│   ├── config/                         # Configuration data tests
+│   └── utils/
+│       └── utils.test.ts               # Utility function tests
+├── astro.config.mjs                    # Astro configuration
+├── eslint.config.js                    # ESLint configuration
+├── package.json                        # Dependencies and scripts
+└── vitest.config.ts                    # Vitest configuration
 ```
 
-## 💻 Desarrollo local
+## Getting Started
 
-Clonar el repositorio
+### Prerequisites
 
-```bash
-git clone https://github.com/JSamuelAP/JSamuelAP.github.io.git
-```
+- [Node.js](https://nodejs.org/) `>=22.12` (CI uses Node.js 22)
+- npm, included with Node.js
+- Git
 
-Ir al directorio
+### Commands
 
-```bash
-cd JSamuelAP.github.io
-```
+I use these commands to set up, run, test, and maintain the project:
 
-Instalar dependencias
+| Command                                                          | Description                                         |
+| ---------------------------------------------------------------- | --------------------------------------------------- |
+| `git clone https://github.com/JSamuelAP/JSamuelAP.github.io.git` | Clone the repository                                |
+| `cd JSamuelAP.github.io`                                         | Move into the project directory                     |
+| `npm install`                                                    | Install dependencies                                |
+| `npm run dev`                                                    | Start the Astro development server with host access |
+| `npm run build`                                                  | Build the production site into `dist/`              |
+| `npm run preview`                                                | Preview the production build locally                |
+| `npm run astro`                                                  | Run the Astro CLI                                   |
+| `npm run check`                                                  | Run Astro type and template diagnostics             |
+| `npm test`                                                       | Run all unit tests once                             |
+| `npm run test:watch`                                             | Run unit tests in watch mode                        |
+| `npm run lint`                                                   | Lint source files with ESLint                       |
+| `npm run lint:fix`                                               | Lint source files and apply automatic fixes         |
+| `npm run format`                                                 | Format supported files with Prettier                |
+| `npm run format:check`                                           | Check formatting without changing files             |
 
-```bash
-npm install
-```
+## Testing
 
-Iniciar el servidor de desarrollo de Astro
+I use [Vitest](https://vitest.dev/) to test my configuration data and utility functions. The test suite lives in `tests/` and runs in a Node environment configured in `vitest.config.ts`.
 
-```bash
-npm run dev
-```
+- `tests/config/` checks that my education entries have a valid end year, my experience entries have activities and valid date ranges, my navigation has items, my projects have unique IDs and technologies, and my skills have no duplicates.
+- `tests/utils/utils.test.ts` covers the `capitalizeFirstLetter` utility.
 
-### Otros scripts
+I run `npm test` for a single test run or `npm run test:watch` while developing. CI runs `npm test` on every pull request and push to `main`.
 
-Compilar proyecto y visualizarlo
+## Quality and CI/CD
 
-```bash
-npm run build
-npm run preview
-```
+I use Prettier for formatting, ESLint for linting, Astro's `check` command for type and template diagnostics, and Vitest for unit tests. I enforce the same checks locally and in CI:
 
-Analizar código con ESLint y arreglarlo
+- Husky installs two Git hooks. `pre-commit` runs `lint-staged`, which applies `eslint --fix` to staged source files and `prettier --write` to all staged files. `commit-msg` runs Commitlint to enforce [Conventional Commits](https://www.conventionalcommits.org/).
+- A single GitHub Actions workflow, [`.github/workflows/ci.yml`](.github/workflows/ci.yml), runs on pull requests to `main`, pushes to `main`, and manual `workflow_dispatch` runs.
+  - The `validate` job installs dependencies with `npm ci` on Node.js 22 and runs `npm run format:check`, `npm run lint`, `npm test`, `npm run check`, and `npm run build`. On `main`, it also configures GitHub Pages and uploads the `dist/` artifact.
+  - The `deploy` job runs only on `main`, after `validate` succeeds. It deploys the uploaded artifact to GitHub Pages in the `github-pages` environment.
+- Dependabot checks npm dependencies and GitHub Actions weekly, on Mondays. It groups minor and patch updates and uses the `chore(deps):` and `chore(deps-dev):` commit prefixes. I ignore major TypeScript updates for now.
+- Before opening a pull request, I run the same five checks locally: `npm run format:check`, `npm run lint`, `npm test`, `npm run check`, and `npm run build`.
 
-```bash
-npm run lint
-```
+## Security
 
-Formatear con Prettier
+I keep the project simple and low-risk by design:
 
-```bash
-npm run format
-```
+- This is a static Astro site deployed to GitHub Pages. It has no backend, database, authentication, cookies, analytics, or user-submitted forms.
+- It does not require environment variables or secrets. The `.gitignore` file excludes `.env*`, `*.pem`, `*.key`, and `secrets/`.
+- Dependencies are locked in `package-lock.json`, CI installs them with `npm ci`, and Dependabot keeps npm packages and GitHub Actions updated every week.
+- The CI workflow uses official GitHub Actions and read-only permissions by default. Only the deployment job on `main` receives `pages: write` and `id-token: write`.
+- I do not load third-party analytics or tracking scripts.
 
-Ejecutar todos los tests
+If you find a security issue, please email me at [aldana.samuel.aprogram@gmail.com](mailto:aldana.samuel.aprogram@gmail.com) instead of opening a public issue. I appreciate responsible disclosure and will look into it as soon as I can.
 
-```bash
-npm test
-```
+## Roadmap
 
-Ejecutar tests en modo desarrollo
+These are the improvements I plan to work on next:
 
-```bash
-npm run test:watch
-```
+- **End-to-end tests** to complement the unit tests
+- **Accessibility** improvements
+- **Multilingual support**
+- **Dark mode**
+- **Books section**
 
-Ejecutar ESLint y Prettier sobre los archivos en el stage
+## Contact
 
-```bash
-npx lint-staged
-```
+You can reach me through any of these channels:
 
-Probar si un mensaje de commit sigue las reglas de conventional commits
+[![LinkedIn](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jsamuelap/)
 
-```bash
-echo "test messages here" | node_modules/.bin/commitlint
-```
+[![GitHub](https://img.shields.io/badge/github-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JSamuelAP)
 
-## 🔗 Contacto
+[![Email](https://img.shields.io/badge/email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aldana.samuel.aprogram@gmail.com)
 
-[![linkedin badge](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jsamuelap/)
+## License
 
-[![github badge](https://img.shields.io/badge/github-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JSamuelAP)
+I license the source code in this repository under the [MIT License](LICENSE), with copyright (c) 2025-2026 JSamuel.
 
-[![email badge](https://img.shields.io/badge/email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sp4619168@gmail.com)
-
-## ⚖️ Licencia
-
-El código fuente de este proyecto está licenciado bajo la licencia [MIT](https://choosealicense.com/licenses/mit/).
-
-Todos los recursos visuales (logotipos, imágenes, capturas de pantalla, marca personal) NO están cubiertos por esta licencia y no pueden reutilizarse sin permiso explícito.
+The visual assets (logos, images, screenshots, and personal branding) are **not** covered by this license, and I ask that you do not reuse them without my explicit permission.
