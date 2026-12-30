@@ -1,32 +1,25 @@
-# Dependencias
+# Dependencies
 node_modules
 
 # Build / output
 dist
 .astro
-.output
-.vercel
-.netlify
 
-# Cachés
-.cache
-.parcel-cache
-.turbo
+# Caches
 .eslintcache
 
-# Archivos generados
+# Generated files
 coverage
 *.log
 
-# Lockfiles (opcional)
+# Lockfiles (optional)
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
 
-# Configuración del editor
+# Editor configuration
 .vscode
-.idea
 
-# Archivos estáticos grandes
+# Large static files
 public/
 src/assets/
