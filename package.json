@@ -28,7 +28,7 @@
     "@fontsource-variable/onest": "^5.2.11",
     "@iconify-json/tabler": "^1.2.25",
     "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.16.6",
+    "astro": "^7.4.7",
     "astro-icon": "^1.1.5",
     "daisyui": "^5.5.14",
     "tailwindcss": "^4.1.18",
