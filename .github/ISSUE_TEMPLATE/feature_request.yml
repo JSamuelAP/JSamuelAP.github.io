@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest a new feature or improvement
+labels: [enhancement]
+type: Feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      value: '- [ ] '
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design or screenshots
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
