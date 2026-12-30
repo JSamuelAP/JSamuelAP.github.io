@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in the site or interface does not work as expected
+labels: [bug]
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: Do not paste tokens, passwords, or real personal data.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or route
+      placeholder: / or /#projects
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include screenshots or console errors if available.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

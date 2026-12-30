@@ -1,0 +1,35 @@
+name: Task / maintenance
+description: Documentation, CI, and maintenance work
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: When creating the issue, assign the `documentation` or `enhancement` label manually.
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Changes
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
