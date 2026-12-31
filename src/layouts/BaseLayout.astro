@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/onest';
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 
 import BottomNavbar from '../components/BottomNavbar.astro';
@@ -19,6 +19,7 @@ const { pageTitle } = Astro.props;
       content="Portafolio de José Samuel Aldana Pérez (JSamuel), ingeniero en sistemas computacionales con experiencia en desarrollo web y enfoque en backend."
     />
     <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-onest" preload />
     <title>{pageTitle}</title>
   </head>
   <body class="mx-auto w-full px-4 pb-20 sm:max-w-xl sm:px-0 sm:pb-0 md:max-w-2xl lg:max-w-4xl">

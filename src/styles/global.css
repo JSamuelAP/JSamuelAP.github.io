@@ -36,5 +36,5 @@
 }
 
 :root {
-  font-family: 'Onest Variable', system-ui, sans-serif;
+  font-family: var(--font-onest), system-ui, sans-serif;
 }

@@ -121,7 +121,7 @@ JSamuelAP.github.io/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) `>=22.12` (CI uses Node.js 22)
+- [Node.js](https://nodejs.org/) `>=22.23.4` (CI uses Node.js 26 LTS from `.nvmrc`)
 - npm, included with Node.js
 - Git
 
@@ -161,7 +161,7 @@ I use Prettier for formatting, ESLint for linting, Astro's `check` command for t
 
 - Husky installs two Git hooks. `pre-commit` runs `lint-staged`, which applies `eslint --fix` to staged source files and `prettier --write` to all staged files. `commit-msg` runs Commitlint to enforce [Conventional Commits](https://www.conventionalcommits.org/).
 - A single GitHub Actions workflow, [`.github/workflows/ci.yml`](.github/workflows/ci.yml), runs on pull requests to `main`, pushes to `main`, and manual `workflow_dispatch` runs.
-  - The `validate` job installs dependencies with `npm ci` on Node.js 22 and runs `npm run format:check`, `npm run lint`, `npm test`, `npm run check`, and `npm run build`. On `main`, it also configures GitHub Pages and uploads the `dist/` artifact.
+  - The `validate` job installs dependencies with `npm ci` on Node.js 26 LTS (from `.nvmrc`) and runs `npm run format:check`, `npm run lint`, `npm test`, `npm run check`, and `npm run build`. On `main`, it also configures GitHub Pages and uploads the `dist/` artifact.
   - The `deploy` job runs only on `main`, after `validate` succeeds. It deploys the uploaded artifact to GitHub Pages in the `github-pages` environment.
 - Dependabot checks npm dependencies and GitHub Actions weekly, on Mondays. It groups minor and patch updates and uses the `chore(deps):` and `chore(deps-dev):` commit prefixes. I ignore major TypeScript updates for now.
 - Before opening a pull request, I run the same five checks locally: `npm run format:check`, `npm run lint`, `npm test`, `npm run check`, and `npm run build`.
