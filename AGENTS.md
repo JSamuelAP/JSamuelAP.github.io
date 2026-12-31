@@ -20,7 +20,7 @@ This repository contains JSamuel's personal portfolio: a static site built with 
 
 ## Commands
 
-Use Node.js `>=22.12` and npm. Install dependencies with `npm install`.
+Use Node.js `>=22.23.4` (CI uses Node.js 26 LTS from `.nvmrc`) and npm. Install dependencies with `npm install`.
 
 | Task                                                | Command                        |
 | --------------------------------------------------- | ------------------------------ |
